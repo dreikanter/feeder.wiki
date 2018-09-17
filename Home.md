@@ -1,10 +1,14 @@
 Prod log tail:
 
 ```
-ssh -i ~/.ssh/scaleway deploy@frf.im "tail -f -n 100 /var/www/feeder/current/log/production.log"
+ssh -i ~/.ssh/feeder deploy@frf.im "tail -f -n 100 /var/www/feeder/current/log/production.log"
 ```
 
----
+SSH:
+
+```
+ssh -i ~/.ssh/feeder ubuntu@frf.im
+```
 
 Install Papertrail remote_syslog2 on Scaleway instance (see [releases](https://github.com/papertrail/remote_syslog2/releases)):
 
