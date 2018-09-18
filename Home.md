@@ -1,1 +1,3 @@
 - [[Deployment]]
+- [[Adding a new feed]]
+- [[How it works]]
