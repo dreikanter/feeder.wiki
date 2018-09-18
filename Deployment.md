@@ -1,0 +1,15 @@
+Manually add ESCD key for a specific domain to the local known_hosts:
+
+  ssh-keyscan -t ecdsa frf.im >> ~/.ssh/known_hosts
+
+Remove ESCD key from local known_hosts:
+
+  ssh-keygen -R frf.im
+
+SSH connection to provisioned server (fresh Ubuntu 18 installation has "root" user):
+
+  ssh -i ~/.ssh/feeder deploy@frf.im
+
+Production log tail:
+
+    ssh -i ~/.ssh/feeder deploy@frf.im "tail -f -n 100 /var/www/feeder/current/log/production.log"
