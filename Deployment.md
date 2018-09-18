@@ -1,3 +1,11 @@
+Provisioning production server:
+
+    bash ./provision_production.sh
+
+Deployment:
+
+    bash ./deploy_production.sh
+
 Manually add ESCD key for a specific domain to the local known_hosts:
 
     ssh-keyscan -t ecdsa frf.im >> ~/.ssh/known_hosts
