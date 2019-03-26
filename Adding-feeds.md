@@ -15,7 +15,8 @@ Testing new feed:
 ``` ruby
 name = 'the-atlantic-photos'
 feed = Service::FeedFinder.call(name)
-content = Service::FeedLoader.call(feed)
+loader = Service::LoaderResolver.call(feed)
+content = loader.call(feed)
 processor = Service::ProcessorResolver.call(feed)
 normalizer = Service::NormalizerResolver.call(feed)
 entities = processor.call(content)
