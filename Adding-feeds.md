@@ -8,7 +8,7 @@ How to add a new feed:
 - Create or reuse normalizer class
 - Test new feed processing on candy.
 - Test on production.
-- Open public access for the new group.
+- ⚠️ Open public access for the new group.
 
 Testing new feed:
 
