@@ -21,3 +21,7 @@ SSH connection to provisioned server (fresh Ubuntu 18 installation has "root" us
 Production log tail:
 
     ssh -i ~/.ssh/feeder deploy@frf.im "tail -f -n 100 /var/www/feeder/current/log/production.log"
+
+Vacuum PostgresSQL DB:
+
+    vacuumdb --analyze --dbname=feeder_production --username=postgres
