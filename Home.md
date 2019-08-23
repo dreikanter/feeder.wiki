@@ -1,4 +1,4 @@
 - [[Deployment]]
 - [[Adding feeds]]
 - [[How it works]]
-- [[Blokced IPs tracking]]
+- [[Blocked IPs tracking]]
