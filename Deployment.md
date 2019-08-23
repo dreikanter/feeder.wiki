@@ -25,3 +25,13 @@ Production log tail:
 Vacuum PostgresSQL DB:
 
     vacuumdb --analyze --dbname=feeder_production --username=postgres
+
+Control systemd services:
+
+    sudo systemctl daemon-reload
+
+    sudo systemctl status delayed_job
+    sudo systemctl status puma
+
+    sudo systemctl start delayed_job
+    sudo systemctl start puma
