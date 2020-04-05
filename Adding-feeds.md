@@ -13,12 +13,13 @@ How to add a new feed:
 Testing new feed:
 
 ``` ruby
-name = 'the-atlantic-photos'
-feed = Service::FeedFinder.call(name)
-loader = Service::LoaderResolver.call(feed)
-content = loader.call(feed)
-processor = Service::ProcessorResolver.call(feed)
-normalizer = Service::NormalizerResolver.call(feed)
-entities = processor.call(content)
-entities.map { |e| normalizer.call(e[1]) }
+feed = Feed.last
+loader = LoaderResolver.call(feed)
+loaded_data = loader.call(feed)
+processor = ProcessorResolver.call(feed)
+entities = processor.call(loaded_data.value!, feed)
+entity = entities.value!.first
+normalizer = NormalizerResolver.call(feed)
+normalized = normalizer.call(entity.uid, entity.content, feed)
+ap normalized.as_json
 ```
