@@ -23,3 +23,9 @@ normalizer = NormalizerResolver.call(feed)
 normalized = normalizer.call(entity.uid, entity.content, feed)
 ap normalized.as_json
 ```
+
+Test run for a specific feed:
+
+```bash
+bundle exec rails feeder:pull[einzelganger] jobs:workoff
+```
