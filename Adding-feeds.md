@@ -13,11 +13,11 @@ How to add a new feed:
 Testing new feed:
 
 ``` ruby
-feed = Feed.last
+feed = Feed.find_by(name: 'xkcd')
 loader = LoaderResolver.call(feed)
-loaded_data = loader.call(feed)
 processor = ProcessorResolver.call(feed)
-entities = processor.call(loaded_data.value!, feed)
+content = LoaderResolver.call(feed).call(feed)
+entities = processor.call(content.value!, feed)
 entity = entities.value!.first
 normalizer = NormalizerResolver.call(feed)
 normalized = normalizer.call(entity.uid, entity.content, feed)
