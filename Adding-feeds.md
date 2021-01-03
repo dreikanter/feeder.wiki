@@ -15,12 +15,15 @@ Testing new feed:
 ``` ruby
 feed = Feed.find_by(name: 'xkcd')
 loader = LoaderResolver.call(feed)
+
 processor = ProcessorResolver.call(feed)
-content = LoaderResolver.call(feed).call(feed)
-entities = processor.call(content.value!, feed)
-entity = entities.value!.first
+loader = LoaderResolver.call(feed)
 normalizer = NormalizerResolver.call(feed)
-normalized = normalizer.call(entity.uid, entity.content, feed)
+
+content = loader.call(feed)
+entities = processor.call(content, feed: feed)
+entity = entities.first
+normalized = normalizer.call(entity)
 ap normalized.as_json
 ```
 
