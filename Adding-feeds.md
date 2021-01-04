@@ -14,10 +14,9 @@ Testing new feed:
 
 ``` ruby
 feed = Feed.find_by(name: 'xkcd')
-loader = LoaderResolver.call(feed)
 
-processor = ProcessorResolver.call(feed)
 loader = LoaderResolver.call(feed)
+processor = ProcessorResolver.call(feed)
 normalizer = NormalizerResolver.call(feed)
 
 content = loader.call(feed)
