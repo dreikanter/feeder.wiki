@@ -2,9 +2,9 @@ How to add a new feed:
 
 - Add new feed to `config/feeds.yml`
 
-- Create private group on https://candy.freefeed.net
+- Create private group on https://candy.freefeed.net/groups/create
 
-- Create private group on https://freefeed.net
+- Create private group on https://freefeed.net/groups/create
 
 - Update group description and avatar.
 
