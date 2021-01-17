@@ -16,8 +16,14 @@ How to add a new feed:
 
 - Create feed fixture at `test/fixtures/files/feeds`
 
-  ```
+  ```bash
   wget -O test/fixtures/files/feeds/oglaf.xml https://feeds.feedburner.com/oatmealfeed
+  ```
+
+  or
+
+  ```bash
+  curl https://lobste.rs/t/ruby.rss | pbcopy
   ```
 
 - Create normalized entiry expectation at `test/fixtures/files/entities`
