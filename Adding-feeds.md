@@ -53,5 +53,5 @@ ap normalized.as_json
 Test run background jobs for a specific feed:
 
 ```bash
-bundle exec rails feeder:pull[einzelganger] jobs:workoff
+bundle exec rails feeder:pull[einzelganger]
 ```
