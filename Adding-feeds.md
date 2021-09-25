@@ -36,6 +36,10 @@ How to add a new feed:
 
 Testing new feed:
 
+```bash
+docker-compose run app bundle exec rails c
+```
+
 ``` ruby
 feed = Feed.find_by(name: 'xkcd')
 
