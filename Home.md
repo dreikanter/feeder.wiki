@@ -3,3 +3,4 @@
 - [[How it works]]
 - [[Blocked IPs tracking]]
 - [[Using Docker Compose]]
+- [[Test coverage]]
