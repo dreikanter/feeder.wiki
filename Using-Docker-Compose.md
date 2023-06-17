@@ -3,7 +3,7 @@
 Force-disconnect container from the Docker network:
 
 ```bash
-docker network disconnect -f docker_default CONTAINER_ID
+docker network disconnect -f docker_default $(docker ps -a -q)
 ```
 
 Stop the containers:
