@@ -1,5 +1,11 @@
 # Starting from a clean slate
 
+Force-disconnect container from the Docker network:
+
+```bash
+docker network disconnect -f docker_default CONTAINER_ID
+```
+
 Stop the containers:
 
 ```bash
