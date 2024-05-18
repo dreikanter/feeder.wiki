@@ -1,4 +1,4 @@
-How to add a new feed:
+Add new feed:
 
 - Add new feed to `config/feeds.yml`
 
@@ -12,50 +12,53 @@ How to add a new feed:
 
 - Create or reuse normalizer class.
 
-- Add new feed test to `test/feeds`.
+- Add new feed test to `spec/feeds`.
 
-- Create feed fixture at `test/fixtures/files/feeds`
-
-  ```bash
-  wget -O test/fixtures/files/feeds/oglaf.xml https://feeds.feedburner.com/oatmealfeed
+  ```sh
+  touch spec/processors/FEEDNAME_processor_spec.rb
+  touch spec/normalizers/FEEDNAME_normalizer_spec.rb
   ```
 
-  or
+- Create feed fixture:
 
-  ```bash
-  curl https://lobste.rs/t/ruby.rss | pbcopy
+  ```sh
+  mkdir -p spec/fixtures/files/feeds/FEEDNAME
+  wget -O spec/fixtures/files/feeds/FEEDNAME/feed.xml https://feeds.feedburner.com/oatmealfeed
   ```
 
-- Create normalized entiry expectation at `test/fixtures/files/entities`
+- Create normalized entiry expectation:
+
+  ```sh
+  touch spec/fixtures/files/feeds/FEEDNAME/normalized.json
+  ```
+
+- Adjust feed normalizer:
+
+  ```bash
+  docker-compose run app bundle exec rails c
+  ```
+
+  ``` ruby
+  feed = Feed.find_by(name: 'xkcd')
+
+  loader = LoaderResolver.call(feed)
+  processor = ProcessorResolver.call(feed)
+  normalizer = NormalizerResolver.call(feed)
+
+  content = loader.call(feed)
+  entities = processor.call(content, feed: feed)
+  entity = entities.first
+  normalized = normalizer.call(entity)
+  ap normalized.as_json
+  ```
 
 - Test new feed processing on staging.
+
+  ```bash
+  docker-compose run sh
+  bundle exec rails feeder:pull[einzelganger]
+  ```
 
 - Deploy to production.
 
 - ⚠️ Open public access for the new group.
-
-Testing new feed:
-
-```bash
-docker-compose run app bundle exec rails c
-```
-
-``` ruby
-feed = Feed.find_by(name: 'xkcd')
-
-loader = LoaderResolver.call(feed)
-processor = ProcessorResolver.call(feed)
-normalizer = NormalizerResolver.call(feed)
-
-content = loader.call(feed)
-entities = processor.call(content, feed: feed)
-entity = entities.first
-normalized = normalizer.call(entity)
-ap normalized.as_json
-```
-
-Test run background jobs for a specific feed:
-
-```bash
-bundle exec rails feeder:pull[einzelganger]
-```
