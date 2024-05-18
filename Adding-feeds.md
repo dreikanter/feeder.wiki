@@ -42,9 +42,10 @@ Add new feed:
   FeedsConfiguration.sync
   feed = Feed.find_by(name: 'FEEDNAME')
 
-  loader = LoaderResolver.call(feed)
-  processor = ProcessorResolver.call(feed)
-  normalizer = NormalizerResolver.call(feed)
+
+  loader = feed.loader_instance
+  processor = feed.processor_instance
+  normalizer = feed.normalizer_instance
 
   content = loader.call(feed)
   entities = processor.call(content, feed: feed)
