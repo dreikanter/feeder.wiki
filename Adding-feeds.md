@@ -39,7 +39,8 @@ Add new feed:
   ```
 
   ``` ruby
-  feed = Feed.find_by(name: 'xkcd')
+  FeedsConfiguration.sync
+  feed = Feed.find_by(name: 'FEEDNAME')
 
   loader = LoaderResolver.call(feed)
   processor = ProcessorResolver.call(feed)
